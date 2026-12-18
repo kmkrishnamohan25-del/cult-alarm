@@ -10,6 +10,7 @@ A small Android app that rings a loud, real alarm 55 minutes before each Cult cl
 - The calendar is re-checked every day at 10 PM, at least every 3 hours, when you open the app, after a reboot and after a time zone change. Moved or deleted classes are taken off.
 - The alarm loops your chosen alarm tone on the alarm channel at full alarm volume (switchable), vibrates, and shows a full-screen Stop / Snooze screen over the lock screen. It stops by itself after 10 minutes.
 - Declined, cancelled and all-day events are skipped.
+- **Seeing when it will ring:** the app's home screen shows the next alarm at the top. A quiet notification ("Alarm set for 5:35 AM") appears whenever the alarm times change, and once each night at the 10 PM check. Android also shows the alarm clock icon in the status bar.
 
 Other constants (daily check hour, snooze length, auto-stop) are at the top of `Prefs.kt`.
 

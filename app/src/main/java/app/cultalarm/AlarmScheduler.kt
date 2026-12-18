@@ -25,7 +25,8 @@ object AlarmScheduler {
         val am = app.getSystemService(AlarmManager::class.java)
 
         // Cancel what was set last time, so moved or deleted classes don't ring.
-        for (old in Prefs.loadScheduled(app)) {
+        val previous = Prefs.loadScheduled(app)
+        for (old in previous) {
             PendingIntent.getBroadcast(
                 app, 0, classIntent(app, old),
                 PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
@@ -51,6 +52,7 @@ object AlarmScheduler {
 
         Prefs.saveScheduled(app, scheduled)
         Prefs.setLastCheck(app, System.currentTimeMillis())
+        ScheduleNotifier.update(app, previous, scheduled)
         scheduleNextRescan(app, am)
         return Result(scheduled, exactAllowed, CalendarScanner.hasPermission(app))
     }

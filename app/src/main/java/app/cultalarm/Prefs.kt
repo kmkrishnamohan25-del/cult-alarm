@@ -44,6 +44,7 @@ object Prefs {
     private const val KEY_MAX_VOLUME = "max_volume"
     private const val KEY_SCHEDULED = "scheduled"
     private const val KEY_LAST_CHECK = "last_check"
+    private const val KEY_LAST_NIGHTLY = "last_nightly_summary"
 
     private fun sp(c: Context) = c.getSharedPreferences(NAME, Context.MODE_PRIVATE)
 
@@ -80,6 +81,11 @@ object Prefs {
     fun lastCheck(c: Context): Long = sp(c).getLong(KEY_LAST_CHECK, 0L)
     fun setLastCheck(c: Context, at: Long) {
         sp(c).edit().putLong(KEY_LAST_CHECK, at).apply()
+    }
+
+    fun lastNightlySummary(c: Context): Int = sp(c).getInt(KEY_LAST_NIGHTLY, 0)
+    fun setLastNightlySummary(c: Context, day: Int) {
+        sp(c).edit().putInt(KEY_LAST_NIGHTLY, day).apply()
     }
 
     fun saveScheduled(c: Context, list: List<ClassAlarm>) {

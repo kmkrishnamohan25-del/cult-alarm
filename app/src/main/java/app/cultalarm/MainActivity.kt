@@ -33,6 +33,8 @@ class MainActivity : Activity() {
     private lateinit var switchMaxVolume: Switch
     private lateinit var btnSound: Button
     private lateinit var upcoming: TextView
+    private lateinit var nextAlarm: TextView
+    private lateinit var nextAlarmFor: TextView
 
     private var pickedSound: Uri? = null
 
@@ -51,6 +53,8 @@ class MainActivity : Activity() {
         switchMaxVolume = findViewById(R.id.switchMaxVolume)
         btnSound = findViewById(R.id.btnSound)
         upcoming = findViewById(R.id.upcoming)
+        nextAlarm = findViewById(R.id.nextAlarm)
+        nextAlarmFor = findViewById(R.id.nextAlarmFor)
 
         val settings = Prefs.load(this)
         editLead.setText(settings.leadMinutes.toString())
@@ -213,9 +217,22 @@ class MainActivity : Activity() {
         Thread {
             val result = AlarmScheduler.rescan(this)
             runOnUiThread {
-                if (!isFinishing && !isDestroyed) upcoming.text = describe(result)
+                if (!isFinishing && !isDestroyed) {
+                    upcoming.text = describe(result)
+                    showNext(result.scheduled.firstOrNull())
+                }
             }
         }.start()
+    }
+
+    private fun showNext(c: ClassAlarm?) {
+        if (c == null) {
+            nextAlarm.text = "None set"
+            nextAlarmFor.text = "No matching class in the next ${Prefs.LOOKAHEAD_HOURS} hours"
+        } else {
+            nextAlarm.text = TimeText.dayAndTime(this, c.alarmAt)
+            nextAlarmFor.text = "${c.title} at ${TimeText.time(this, c.classStart)}"
+        }
     }
 
     private fun describe(result: AlarmScheduler.Result): String {
